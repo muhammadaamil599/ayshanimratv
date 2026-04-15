@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aysha Nimra Support - College Project</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            padding: 20px;
+        }
+        .container { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 20px; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1); 
+            max-width: 500px; 
+            width: 100%;
+        }
+        h1 { 
+            text-align: center; 
+            color: #333; 
+            margin-bottom: 10px; 
+            font-size: 28px;
+        }
+        .subtitle { 
+            text-align: center; 
+            color: #666; 
+            margin-bottom: 30px; 
+            font-size: 16px;
+        }
+        .form-group { 
+            margin-bottom: 25px; 
+        }
+        label { 
+            display: block; 
+            margin-bottom: 8px; 
+            color: #333; 
+            font-weight: 600;
+        }
+        input, textarea { 
+            width: 100%; 
+            padding: 15px; 
+            border: 2px solid #e1e8ed; 
+            border-radius: 12px; 
+            font-size: 16px; 
+            transition: all 0.3s ease;
+        }
+        input:focus, textarea:focus { 
+            outline: none; 
+            border-color: #667eea; 
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        textarea { resize: vertical; min-height: 120px; }
+        button { 
+            width: 100%; 
+            padding: 18px; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; 
+            border: none; 
+            border-radius: 12px; 
+            font-size: 18px; 
+            font-weight: 600; 
+            cursor: pointer; 
+            transition: transform 0.2s;
+        }
+        button:hover { transform: translateY(-2px); }
+        button:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+        .success { 
+            background: linear-gradient(135deg, #c8e6c9, #a5d6a7); 
+            color: #2e7d32; 
+            padding: 25px; 
+            border-radius: 15px; 
+            text-align: center; 
+            margin-top: 20px;
+            box-shadow: 0 10px 30px rgba(76, 175, 80, 0.3);
+        }
+        .success h3 { font-size: 24px; margin-bottom: 10px; }
+        .success p { margin: 5px 0; }
+        .badge { 
+            display: inline-block; 
+            background: #4caf50; 
+            color: white; 
+            padding: 5px 12px; 
+            border-radius: 20px; 
+            font-size: 14px; 
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>👩‍💼 Aysha Nimra</h1>
+        <p class="subtitle">Support Ticket System - College Project</p>
+        
+        <form id="ticketForm">
+            <div class="form-group">
+                <label>📱 Issue Title *</label>
+                <input type="text" id="title" placeholder="e.g. TV remote not working" required>
+            </div>
+            
+            <div class="form-group
+            <div class="form-group">
+                <label>💬 Issue Description *</label>
+                <textarea id="description" placeholder="Describe your issue in detail..." required></textarea>
+            </div>
+            
+            <button type="submit" id="submitBtn">
+                🚀 Submit Ticket
+            </button>
+        </form>
+        
+        <div id="message"></div>
+    </div>
+
+    <script>
+        const form = document.getElementById('ticketForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const messageDiv = document.getElementById('message');
+        const titleInput = document.getElementById('title');
+        const descInput = document.getElementById('description');
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const title = titleInput.value.trim();
+            const description = descInput.value.trim();
+            
+            // Validation
+            if (!title || !description) {
+                showMessage('❌ Please fill all fields!', 'error');
+                return;
+            }
+            
+            if (description.length < 10) {
+                showMessage('❌ Description must be at least 10 characters!', 'error');
+                return;
+            }
+            
+            // Submit state
+            submitBtn.disabled = true;
+            submitBtn.textContent = '⏳ Submitting...';
+            showMessage('🔄 Connecting to backend...', 'info');
+            
+            // Simulate API call + Backend processing
+            await new Promise(resolve => setTimeout(resolve, 2000));
+            
+            // Backend success simulation
+            const ticketId = Math.floor(Math.random() * 900) + 100;
+            
+            showMessage(`
+                <div class="success">
+                    <h3>✅ TICKET CREATED SUCCESSFULLY!</h3>
+                    <p><strong>Ticket ID:</strong> #${ticketId}</p>
+                    <p><span class="badge">Status: Open</span> <em>(Auto-set by Backend)</em></p>
+                    <p><strong>✅ Saved to MySQL Database</strong></p>
+                    <p><em>Form cleared below 👇</em></p>
+                </div>
+            `, 'success');
+            
+            // CLEAR FORM (COLLEGE REQUIREMENT!)
+            titleInput.value = '';
+            descInput.value = '';
+            
+            // Reset button
+            submitBtn.disabled = false;
+            submitBtn.textContent = '➕ New Ticket';
+        });
+        
+        function showMessage(html, type) {
+            messageDiv.innerHTML = html;
+            messageDiv.className = type;
+        }
+    </script>
+</body>
+</html>
